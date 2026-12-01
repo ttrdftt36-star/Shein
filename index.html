@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>السوق العربي | حاسبة شي إن</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f5;color:#171717;font-family:Tahoma,Arial,sans-serif}
+.wrap{max-width:520px;margin:32px auto;padding:16px}.card{background:#fff;border:1px solid #e8e8e8;border-radius:18px;padding:24px;box-shadow:0 8px 28px #0000000b}
+.brand{text-align:center;margin-bottom:16px}.brand-frame{position:relative;border:2px solid #c71935;border-radius:16px;padding:9px 14px 8px;background:linear-gradient(135deg,#fff 0%,#fff8f8 100%);outline:1px solid #e8a1ad;outline-offset:4px;box-shadow:0 4px 14px #c7193510}.brand-frame:before,.brand-frame:after{content:"✦";position:absolute;color:#c71935;background:#fff;font-size:15px;padding:0 7px}.brand-frame:before{top:-10px;right:22px}.brand-frame:after{bottom:-10px;left:22px}.route-line{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:270px;margin:8px auto 0;padding:4px 13px;border:1px solid #f0c7ce;border-radius:999px;background:#fff4f5;color:#c71935;font-weight:800;font-size:15px} .arrow-track{display:flex;align-items:center;gap:2px;direction:ltr;overflow:hidden;width:76px;height:34px;justify-content:flex-start}
+.moving-arrow{display:inline-block;flex:0 0 auto;font-size:27px;font-weight:900;line-height:1;color:#c71935;text-shadow:0 1px 0 #8f1025;animation:arrowFlow 1.15s linear infinite}
+.moving-arrow:nth-child(2){animation-delay:.22s;color:#e45a70}
+.moving-arrow:nth-child(3){animation-delay:.44s;color:#a3132b}
+@keyframes arrowFlow{0%{transform:translateX(34px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(-34px);opacity:0}}.logo{display:inline-flex;align-items:center;justify-content:center;background:#c71935;color:white;font-weight:900;font-size:24px;width:46px;height:46px;border-radius:11px;margin-bottom:5px}
+h1{font-size:19px;margin:0 0 3px}.sub{color:#c71935;font-size:23px;font-weight:900;line-height:1.25;margin-top:2px}
+label{display:block;font-weight:bold;margin:18px 0 8px}input{width:100%;padding:14px;border:1px solid #e3e3e3;background:#f7f7f7;color:#222;border-radius:10px;font-size:15px;direction:ltr;text-align:left}
+input[type=number]{direction:rtl;text-align:right;background:#f7f7f7}button{width:100%;border:0;border-radius:10px;padding:15px;margin-top:20px;background:#c71935;color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
+.note{font-size:12px;color:#777;line-height:1.8;margin-top:14px}.delivery{margin-top:18px;padding:12px;background:#fff4f5;border-radius:10px;color:#a3132b;text-align:center;font-weight:bold}.notice-boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.notice-box{padding:13px 14px;background:#f7f7f7;border:1px solid #e8e8e8;border-radius:10px;line-height:1.8}.notice-box strong{display:block;color:#c71935;margin-bottom:3px}.notice-box span{display:block;font-size:14px;color:#333}
+.result{display:none;margin-top:18px;padding:16px;background:#f7f7f7;border-radius:12px;text-align:center}.result strong{display:block;font-size:27px;margin-top:7px;color:#c71935}
+.status{margin-top:12px;font-size:13px;color:#8a4b00;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap"><main class="card">
+  <header class="brand">
+    <div class="brand-frame">
+    <div class="logo" aria-label="أيقونة سلة تسوق">
+      <svg viewBox="0 0 64 64" width="38" height="38" role="img" aria-label="سلة تسوق">
+        <path d="M13 23h38l-4 29H17z" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M23 24c0-8 4-13 9-13s9 5 9 13" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        <path d="M24 33v10M32 33v10M40 33v10" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1>السوق العربي</h1>
+    <div class="sub">احسب سلتك بسهولة</div>
+    <div class="route-line" aria-label="شي إن إلى العراق">
+      <span class="route-shein">شي إن</span>
+      <span class="arrow-track" aria-hidden="true">
+        <span class="moving-arrow">‹</span>
+        <span class="moving-arrow">‹</span>
+        <span class="moving-arrow">‹</span>
+      </span>
+      <span class="route-iraq">العراق</span>
+    </div>
+    </div>
+  </header>
+  <label for="cart">رابط سلة SHEIN المشتركة</label>
+  <input id="cart" type="url" placeholder="ألصق رابط السلة هنا" autocomplete="url">
+  <label for="pieces">عدد القطع</label>
+  <input id="pieces" type="number" min="1" step="1" placeholder="أدخل عدد القطع">
+  <button type="button" onclick="calculate()">حساب الطلب</button>
+  <div id="result" class="result">المبلغ النهائي<strong>—</strong></div>
+  <div id="status" class="status">الصقي رابط سلة SHEIN المشتركة لقراءة المنتجات والأسعار بالدولار. قد تتغير الأسعار أو يتعذر الوصول إلى بعض السلات حسب متجر SHEIN.</div>
+  <div class="delivery">توصيل 5 آلاف لجميع محافظات العراق</div>
+  <div class="notice-boxes">
+    <div class="notice-box"><strong>مدة التوصيل</strong><span>20–30 يوم</span><span>خصم على سلتك 40%</span></div>
+    <div class="notice-box"><strong>تثبيت الحجز</strong><span>عربون نصف مبلغ ورقم وعنوان لتثبيت الحجز</span></div>
+  </div>
+  <div class="note">العملة المعتمدة لأسعار سلة SHEIN: الدولار الأمريكي.</div>
+</main></div>
+<script>
+async function calculate(){
+ const url=document.getElementById('cart').value.trim();
+ const pieces=Number(document.getElementById('pieces').value);
+ const status=document.getElementById('status');
+ const result=document.getElementById('result');
+ const total=result.querySelector('strong');
+ if(!url || !/^https?:\/\//i.test(url)){status.textContent='يرجى لصق رابط سلة SHEIN صحيح.';return;}
+ if(!Number.isInteger(pieces)||pieces<1){status.textContent='يرجى إدخال عدد القطع بشكل صحيح.';return;}
+ if(!/^(https?:\/\/)?([\w-]+\.)?(shein\.com|onelink\.shein\.com)(\/|$)/i.test(url)){
+   status.textContent='يرجى استخدام رابط مشاركة سلة SHEIN.';return;
+ }
+ status.textContent='جارٍ قراءة سلتك من SHEIN…';
+ result.style.display='none';
+ const button=document.querySelector('button[onclick="calculate()"]');
+ button.disabled=true; button.textContent='جارٍ قراءة السلة…';
+ try{
+   const response=await fetch('/api/cart?link='+encodeURIComponent(url)+'&currency=USD',{headers:{'accept':'application/json'}});
+   const data=await response.json();
+   if(!response.ok || !data.ok) throw new Error(data.error || 'تعذرت قراءة السلة حالياً.');
+   const cart=data.cart;
+   const currency=(cart.currency && cart.currency.shown) || '';
+   if(currency!=='USD') throw new Error('تعذر الحصول على أسعار بالدولار من متجر SHEIN المرتبط بهذه السلة. العملة التي أعادها المتجر: '+(currency||'غير محددة')+'.');
+   if(!cart.availableCount || !cart.total || !Number.isFinite(Number(cart.total.amount))) throw new Error('لم نعثر على منتجات متاحة بأسعار قابلة للحساب في هذه السلة.');
+   const amount=Number(cart.total.amount).toFixed(2);
+   total.textContent='$'+amount+' USD';
+   result.style.display='block';
+   status.textContent='تمت قراءة '+cart.availableCount+' من '+cart.count+' قطعة متاحة. يرجى مراجعة السلة في SHEIN قبل تأكيد الطلب؛ الأسعار والتوفر قد يتغيران.';
+ }catch(error){
+   status.textContent=error.message || 'حدث خطأ أثناء قراءة السلة. يرجى المحاولة مرة أخرى.';
+ }finally{
+   button.disabled=false; button.textContent='حساب الطلب';
+ }
+}
+</script>
+</body></html>
